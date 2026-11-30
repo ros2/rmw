@@ -2,8 +2,8 @@
 Changelog for package rmw
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+7.11.4 (2026-11-30)
+-------------------
 * Make rmw_send_response take a const response (`#437 <https://github.com/ros2/rmw/issues/437>`_)
 * Fix memory leaks in discovery options and service endpoint info tests (`#438 <https://github.com/ros2/rmw/issues/438>`_)
 * Contributors: Michael Carroll, Ramon Wijnands
