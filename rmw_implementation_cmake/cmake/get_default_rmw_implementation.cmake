@@ -33,7 +33,7 @@ macro(get_default_rmw_implementation var)
     "$ENV{RMW_IMPLEMENTATION}" STREQUAL ""
   )
     # prefer FastDDS, otherwise first in alphabetical order
-    list(FIND _middleware_implementations "rmw_fastrtps_cpp" _index)
+    list(FIND _middleware_implementations "rmw_fastdds_cpp" _index)
     if(NOT _index EQUAL -1)
       list(GET _middleware_implementations ${_index} _middleware_implementation)
     else()
@@ -45,6 +45,13 @@ macro(get_default_rmw_implementation var)
     else()
       set(_middleware_implementation "$ENV{RMW_IMPLEMENTATION}")
     endif()
+    # switch _middleware_implementation to use new rmw_fastdds_cpp if old value was passed
+    if("${_middleware_implementation}" STREQUAL "rmw_fastrtps_cpp")
+      message(WARNING
+      "RMW_IMPLEMENTATION value 'rmw_fastrtps_cpp' is deprecated. "
+      "Use 'rmw_fastdds_cpp' instead.")
+      set(_middleware_implementation "rmw_fastdds_cpp")
+    endif()
     # persist implementation decision in cache
     # if it was not determined dynamically
     set(
@@ -52,6 +59,7 @@ macro(get_default_rmw_implementation var)
       CACHE STRING "Select ROS middleware implementation to link against" FORCE
     )
   endif()
+
 
   # verify that the selection one is available
   list(FIND _middleware_implementations "${_middleware_implementation}" _index)

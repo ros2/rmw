@@ -36,6 +36,17 @@ function(get_available_rmw_implementations var)
   if(NOT "$ENV{RMW_IMPLEMENTATIONS}" STREQUAL "")
     string(REPLACE ":" ";" RMW_IMPLEMENTATIONS "$ENV{RMW_IMPLEMENTATIONS}")
   endif()
+
+  # switch rmw_fastrtps_cpp to use new rmw_fastdds_cpp
+  # if present in RMW_IMPLEMENTATIONS
+  if("rmw_fastrtps_cpp" IN_LIST RMW_IMPLEMENTATIONS)
+    message(WARNING
+      "RMW_IMPLEMENTATIONS entry 'rmw_fastrtps_cpp' is deprecated. "
+      "Use 'rmw_fastdds_cpp' instead.")
+    list(REMOVE_ITEM RMW_IMPLEMENTATIONS "rmw_fastrtps_cpp")
+    list(APPEND RMW_IMPLEMENTATIONS "rmw_fastdds_cpp")
+  endif()
+
   if(NOT "${RMW_IMPLEMENTATIONS}" STREQUAL "")
     # check if given RMW implementations are available
     foreach(rmw_implementation ${RMW_IMPLEMENTATIONS})
